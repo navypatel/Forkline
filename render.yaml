@@ -1,0 +1,32 @@
+# Render blueprint for the API.
+#
+# Deploy: New > Blueprint > point at this repo. Render reads this file, creates
+# the service, and you fill in MONGO_URI and CLIENT_ORIGINS in the dashboard
+# (they are marked sync: false so they are never committed to git).
+services:
+  - type: web
+    name: forkline-api
+    runtime: node
+    plan: free
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 4000
+      # Render terminates TLS at its proxy, so express must trust one hop for
+      # rate limiting to key on the real client IP rather than the proxy's.
+      - key: TRUST_PROXY
+        value: 1
+      - key: ORDER_SIMULATION_ENABLED
+        value: true
+      # Set in the dashboard: an Atlas SRV string.
+      - key: MONGO_URI
+        sync: false
+      # Set in the dashboard: the deployed web origin, e.g.
+      # https://forkline.vercel.app  (comma-separated for more than one)
+      - key: CLIENT_ORIGINS
+        sync: false

@@ -1,0 +1,22 @@
+# Netlify config for the web app. Set `base` here rather than in the UI so the
+# monorepo builds correctly straight from the repo root.
+[build]
+  base = "client"
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# SPA fallback. /orders/:id is a client route with no file behind it, so without
+# this a hard refresh on the tracking page returns Netlify's 404.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Hashed asset filenames are content-addressed, so they can be cached forever.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

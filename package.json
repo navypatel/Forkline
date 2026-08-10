@@ -1,0 +1,29 @@
+{
+  "name": "food-order-management",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Order Management feature for a food delivery app — React (Vite) + Node/Express + MongoDB with real-time order tracking.",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c magenta,cyan \"npm:dev:server\" \"npm:dev:client\"",
+    "dev:server": "npm run dev --workspace=server",
+    "dev:client": "npm run dev --workspace=client",
+    "build": "npm run build --workspace=client",
+    "seed": "npm run seed --workspace=server",
+    "watch:orders": "npm run watch:orders --workspace=server --",
+    "start": "npm run start --workspace=server",
+    "test": "npm run test --workspace=server && npm run test --workspace=client",
+    "test:server": "npm run test --workspace=server",
+    "test:client": "npm run test --workspace=client",
+    "test:coverage": "npm run test:coverage --workspace=server && npm run test:coverage --workspace=client"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.1"
+  }
+}
